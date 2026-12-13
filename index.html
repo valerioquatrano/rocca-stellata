@@ -2296,8 +2296,8 @@ THEMES.hk.elf2=function(x,y,f,t){
  cx.strokeStyle='rgba(190,225,255,.35)';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(9,0);cx.bezierCurveTo(14,9,13+w1,17,10+w1,24);cx.stroke();
  /* testa di civetta: tonda e piumata, due grandi occhi tondi d'ambra, becco piccolo; nessun corno (disegno nostro) */
  cx.beginPath();cx.moveTo(-15,-9);cx.bezierCurveTo(-17,-19,-9,-22,0,-21);cx.bezierCurveTo(9,-22,17,-19,15,-9);cx.quadraticCurveTo(17,-5,13,-3);cx.quadraticCurveTo(12,3,6,2);cx.quadraticCurveTo(3,6,0,4);cx.quadraticCurveTo(-3,6,-6,2);cx.quadraticCurveTo(-12,3,-13,-3);cx.quadraticCurveTo(-17,-5,-15,-9);cx.closePath();cx.fillStyle='#1C2540';cx.fill();cx.lineWidth=1.1;cx.strokeStyle='rgba(190,225,255,.75)';cx.stroke();
- cx.fillStyle='#DDE8F5';cx.beginPath();cx.arc(-5.8,-10,7.8,0,7);cx.arc(5.8,-10,7.8,0,7);cx.fill();
- for(const e of[-5.8,5.8]){cx.fillStyle=INK;cx.beginPath();cx.ellipse(e,-10,3.6,4.6,e/40,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(e-1,-11.8,1.3,0,7);cx.fill()}
+ g=cx.createRadialGradient(0,-11,2,0,-9,15);g.addColorStop(0,'#c3cee6');g.addColorStop(1,'#5A6A8C');cx.fillStyle=g;cx.beginPath();cx.arc(-5.8,-10,7.4,0,7);cx.arc(5.8,-10,7.4,0,7);cx.fill();
+ for(const e of[-5.8,5.8]){cx.fillStyle='#FFC15A';cx.save();cx.shadowColor='#FFC15A';cx.shadowBlur=6;cx.beginPath();cx.arc(e,-10,5,0,7);cx.fill();cx.restore();cx.fillStyle=INK;cx.beginPath();cx.arc(e,-9.6,2.9,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(e+1.1,-11,1,0,7);cx.fill()}
  cx.fillStyle='#c98a2e';cx.beginPath();cx.moveTo(-2.2,-5);cx.quadraticCurveTo(0,-6.4,2.2,-5);cx.quadraticCurveTo(1,-2,0,0);cx.quadraticCurveTo(-1,-2,-2.2,-5);cx.closePath();cx.fill();
  /* cappello a punta, liquido, appoggiato sulla testa */
  cx.beginPath();cx.moveTo(-13,-18);cx.bezierCurveTo(-8,-22,8,-22,13,-18);cx.bezierCurveTo(8,-20,6,-31,9,-41);cx.bezierCurveTo(12,-47,17,-46,19,-42);cx.bezierCurveTo(13,-44,11,-39,6,-38);cx.bezierCurveTo(1,-29,-6,-27,-13,-18);cx.closePath();hkInk(cx,1.6);
@@ -2306,7 +2306,7 @@ THEMES.hk.elf2=function(x,y,f,t){
 
 /* il personaggio, quando si muove, saltella, si inclina, si schiaccia e il cappello ondeggia (utente 11/12/2026) */
 (function(){const e0=THEMES.hk.elf2;window.__mk=0;
- THEMES.hk.elf2=function(x,y,f,t){x=Math.max(64,Math.min(560,x));y=Math.max(78,Math.min(350,y));cx.save();cx.translate(x,y+7);cx.scale(2.35,2.35);cx.translate(-x,-y);try{return _el(x,y,f,t)}finally{cx.restore()}};
+ THEMES.hk.elf2=function(x,y,f,t){cx.save();cx.translate(x,y+24);cx.scale(1.7,1.7);cx.translate(-x,-(y+24));try{return _el(x,y,f,t)}finally{cx.restore()}};
  const _el=function(x,y,f,t){const mv=performance.now()-(window.__mvT||0)<140;window.__mk+=((mv?1:0)-window.__mk)*.18;const k=window.__mk;
   if(k<.02)return e0.call(this,x,y,f,t);
   const ph=t/85,hop=Math.abs(Math.sin(ph))*9*k,sq=1+Math.sin(ph*2)*.07*k;
