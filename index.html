@@ -482,7 +482,7 @@ img.magoimg,.maphead>img{filter:drop-shadow(0 0 10px rgba(140,225,235,.55)) drop
 <div id="hk-titolo"><div id="hk-tfog"></div><svg id="hk-maschera" viewBox="-60 -120 720 940"><defs><radialGradient id="hkm1" cx="38%" cy="22%" r="85%"><stop offset="0" stop-color="#3a4c70"/><stop offset=".45" stop-color="#17223a"/><stop offset="1" stop-color="#05070f"/></radialGradient><radialGradient id="hkos" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#8d95a8"/><stop offset=".6" stop-color="#4f586e"/><stop offset="1" stop-color="#1f2638"/></radialGradient><linearGradient id="hkm2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fc4e8" stop-opacity=".75"/><stop offset=".35" stop-color="#9fc4e8" stop-opacity="0"/><stop offset=".8" stop-color="#9fc4e8" stop-opacity="0"/><stop offset="1" stop-color="#7fb0d8" stop-opacity=".35"/></linearGradient><filter id="hkm3"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
 <g id="hkm-corpo"><path d="M140 190C230 150 270 20 360 -100C340 -30 350 40 430 150C470 170 500 200 500 200C400 160 200 160 100 200Z" fill="url(#hkm1)"/><path d="M130 200C250 150 350 150 470 200" stroke="#a9c6e6" stroke-width="3" fill="none" opacity=".45" filter="url(#hkm3)"/><path d="M42 320C46 170 160 112 300 128C440 112 554 170 558 320Q600 380 540 420Q560 490 480 500Q470 580 390 560Q360 640 300 600Q240 640 210 560Q130 580 120 500Q40 490 60 420Q0 380 42 320Z" fill="url(#hkos)" opacity=".85"/><path d="M42 320C46 170 160 112 300 128C440 112 554 170 558 320" fill="none" stroke="url(#hkm2)" stroke-width="5" filter="url(#hkm3)"/><g fill="#3a4767"><circle cx="214" cy="344" r="112"/><circle cx="386" cy="344" r="112"/></g><g><circle cx="214" cy="340" r="78" fill="#FFC15A" opacity=".16" filter="url(#hkm3)"/><circle cx="214" cy="340" r="62" fill="#a9855a"/><circle cx="214" cy="346" r="36" fill="#02040a"/><circle cx="229" cy="326" r="10" fill="#DDE8F5" opacity=".85"/><circle cx="386" cy="340" r="78" fill="#FFC15A" opacity=".16" filter="url(#hkm3)"/><circle cx="386" cy="340" r="62" fill="#a9855a"/><circle cx="386" cy="346" r="36" fill="#02040a"/><circle cx="401" cy="326" r="10" fill="#DDE8F5" opacity=".85"/></g><path d="M274 408Q300 392 326 408Q316 452 300 478Q284 452 274 408Z" fill="#7a5a34"/><path d="M110 290Q150 215 250 236M490 290Q450 215 350 236M180 520q30 20 50-2M370 518q24 24 52 4" stroke="#a9c6e6" stroke-width="3" fill="none" opacity=".4" filter="url(#hkm3)"/></g></svg>
 <div id="hk-ttesto"><i class="hkfil"></i><h1>ROCCA STELLATA</h1><i class="hkfil"></i><p>La scuola di magia di Einstein Coding</p></div>
-<button id="hk-via" type="button">INIZIA L’AVVENTURA</button><canvas id="hk-tpart"></canvas></div>
+<button id="hk-via" type="button" aria-label="Inizia" style="font-size:34px;min-width:120px"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true" style="vertical-align:middle;fill:currentColor"><path d="M9 4L33 17L9 30Z"/></svg></button><canvas id="hk-tpart"></canvas></div>
 
 <header>
   <div class="logo"><img class="magoimg mago-logo" alt=""><span class="y">Einstein</span> Coding</div>
@@ -687,7 +687,7 @@ function showMap(){
 /* ---------- LIVELLO ---------- */
 function loadLevel(i){
   if(tutOn)abortTut();
-  LI=i;L=LEVELS[i];fails=0;helpLvl=0;idleHelped=false;lastAct=performance.now();
+  LI=i;L=LEVELS[i];try{localStorage.setItem('rocca-liv',i)}catch(e){}fails=0;helpLvl=0;idleHelped=false;lastAct=performance.now();
   CFGS=L.cfgs().map(buildCfg);
   ST.prog=L.prog?L.prog():[];ST.spell=L.spell?L.spell():[];
   $('map').classList.add('hidden');$('game').classList.remove('hidden');$('win').classList.add('hidden');
@@ -1725,7 +1725,7 @@ async function lose(r){
     V.dizzy=1;
   }else{V.shakeT=performance.now()+600;sfx('bonk')}
   hint(r);
-  if(fails>=2){const lv=fails>=3?'all':'first';setTimeout(()=>{if(!running&&!tutOn&&V.fail){helpLvl=Math.max(helpLvl,fails-1);helpBuild(lv)}},crash?5000:3800)}
+  setTimeout(()=>{if(!running&&!tutOn&&V.fail){helpLvl=2;helpBuild('all')}},crash?5000:3800);
   if(!crash){phr(15);return}
 }
 const PROF_LINES=['Ahi, ahi, ahi!','Ahi, ahi, ahi, che pasticcio!','Ahi ahi! Ma che combini?','Ahi, ahi, ahi! Ragiona e riprova.'];
@@ -1924,11 +1924,12 @@ async function helpBuild(mode){
   if(my!==tutId)return;
   const ok=alive();
   handEl.remove();skip.remove();document.body.classList.remove('tut');tutOn=false;lastAct=performance.now();
-  if(ok){if(FX){flash($('bRun'),4000);phr(21)}else{flash(mode==='first'?$('progArea'):$('bRun'),4000);phr(mode==='first'?10:21)}}
+  if(ok){flash($('bRun'),2500);await phr(21);await sleep(1500);if(!running&&!tutOn&&my===tutId)$('bRun').click()}
 }
 $('bHelp').onclick=()=>{if(tutOn||running)return;helpLvl++;helpBuild(helpLvl>=2?'all':'first')};
-setInterval(()=>{if(!L||$('game').classList.contains('hidden')||running||tutOn||idleHelped||done[LI])return;
-  if(performance.now()-lastAct>45000){idleHelped=true;const b=$('bHelp');flash(b,6000);helpLvl++;helpBuild(helpLvl>=2?'all':'first')}},3000);
+setInterval(()=>{if(!L||$('game').classList.contains('hidden')||running||tutOn||done[LI])return;
+  if(performance.now()-lastAct>15000){lastAct=performance.now();helpLvl=2;helpBuild('all')}},1000);
+for(const e of ['pointerdown','pointerup'])document.addEventListener(e,x=>{if(x.isTrusted)lastAct=performance.now()},true);
 function tutSeen(i){try{return!!JSON.parse(localStorage.getItem('magia-ec-tut')||'{}')[i]}catch(e){return false}}
 
 /* ---------- AUDIO E VOCE ---------- */
@@ -2189,13 +2190,17 @@ const SPK={23:'Gran Mago Einstein',25:'Viola',26:'Leo',27:'Gran Mago Einstein'};
 let IS=0,introId=0;
 function stopVoice(){introId++;try{if(curAudio){curAudio.pause();curAudio=null}window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 function showIntro(){IS=0;$('intro').classList.remove('hidden');renderIntro()}
-function endIntro(){stopVoice();$('intro').classList.add('hidden');showMap()}
+let ripresa=true;/* si riparte dalla prova dove si era (Valerio 16/12/2026) */
+function endIntro(){stopVoice();$('intro').classList.add('hidden');showMap();
+  if(!ripresa)return;ripresa=false;let s=0;try{s=+localStorage.getItem('rocca-liv')||0}catch(e){}
+  if(!Object.keys(done).length&&!s)return;
+  let i=LEVELS.findIndex((l,j)=>j>=s&&!done[j]);if(i<0)i=LEVELS.findIndex((l,j)=>!done[j]);if(i>=0)loadLevel(i)}
 async function renderIntro(){
   const s=SCENES[IS],my=++introId,phs=s.ph==null?[]:[].concat(s.ph);
   const caps=phs.filter(n=>!SPK[n]).map(n=>`<div>${SPK[n]?`<b>${SPK[n]}:</b> `:''}${PHR[n]}</div>`).join('');
   $('intro').innerHTML=`<svg class="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet">${IDEFS}${s.svg()}</svg><div class="cap">${caps}</div>
    <div class="dots">${SCENES.map((_,i)=>`<i class="${i===IS?'on':''}"></i>`).join('')}</div>
-   <div class="nav">${IS>0&&IS<SCENES.length-1?'<button class="btn skip" id="iSkip">Salta la storia</button>':''}<button class="btn" id="iNext">${s.btn||'Avanti ▸'}</button></div>`;
+   <div class="nav">${IS>0&&IS<SCENES.length-1?'<button class="btn skip" id="iSkip" aria-label="Salta la storia"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true" style="vertical-align:middle;fill:currentColor"><path d="M3 5L17 17L3 29Z"/><path d="M17 5L31 17L17 29Z"/><rect x="31" y="5" width="5" height="24"/></svg></button>':''}<button class="btn" id="iNext" aria-label="Avanti"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true" style="vertical-align:middle;fill:currentColor"><path d="M9 4L33 17L9 30Z"/></svg></button></div>`;
   $('iNext').onclick=()=>{stopVoice();sfx('sparkle');if(IS<SCENES.length-1){IS++;renderIntro()}else endIntro()};
   const sk=$('iSkip');if(sk)sk.onclick=endIntro;
   for(const n of phs){await sleep(350);if(my!==introId)return;await phr(n)}
@@ -2795,6 +2800,10 @@ window.PREMIAZIONE=function(b,base){
 <style id="hk-senza-vignette">/* i personaggi parlano solo con la voce, niente vignette (utente 13/12/2026: «leva tutte le vignette») */
 #hkd-bal,#hkf-bal,#hkl-bal,#popTxt,#pop .balloon,#hk-brav::after,.th-hk #hk-brav::after,.th-hk #pop .balloon{display:none!important}
 .cap:empty{display:none!important}</style>
+<style id="senza-scritte">/* Valerio 16/12/2026: «i bambini che non sanno leggere non capiscono… leva tutte le scritte iniziali» */
+#intro .cap,#intro svg.scene text,#hk-ttesto,#map .maphead h1,#map .sub,#map .wname,#lvTitle{display:none!important}
+#map .storybtn{font-size:0!important}
+#intro .btn{font-size:30px!important;min-width:96px}</style>
 <style id="hk-difetti">.th-hk .blk.t-mv{background:#4C97FF!important}
 .th-hk #bRun.pronto{background:radial-gradient(circle at 42% 38%,#fff6d8,#FFC15A 70%)!important;box-shadow:0 0 30px 10px #FFC15Acc!important;color:#05060A!important}
 .th-hk #bRun.pronto svg *{fill:#05060A!important}
